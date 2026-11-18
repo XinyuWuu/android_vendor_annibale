@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Update feed: {device}.json in the PixelOS_annibale repo. {device}/{branch} are substituted by the Updater. -->
+    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/XinyuWuu/PixelOS_annibale/main/{device}.json</string>
+</resources>
