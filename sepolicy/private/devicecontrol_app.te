@@ -1,0 +1,11 @@
+# DeviceControl (io.github.xinyuwuu.annibale.control): platform-signed privileged app without shared UID.
+type devicecontrol_app, domain, coredomain;
+app_domain(devicecontrol_app)
+
+allow devicecontrol_app app_api_service:service_manager find;
+allow devicecontrol_app activity_task_service:service_manager find;
+
+# Stores of the ROM features (persist.sys.parts.perf_mode / game_bypass, sys.parts.chg_pause)
+set_prop(devicecontrol_app, parts_perf_prop)
+# status of the charging features, published by the power HAL
+get_prop(devicecontrol_app, parts_state_prop)

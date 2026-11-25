@@ -1,0 +1,16 @@
+// devicecontrol_status: init service that tells DeviceControl when the power HAL changes a charging status
+// (sys.parts.bypass_state / sys.parts.cool_state). Event-driven: no polling, no persistent process.
+sh_binary {
+    name: "devicecontrol_status",
+    src: "devicecontrol_status.sh",
+    system_ext_specific: true,
+    init_rc: ["devicecontrol_status.rc"],
+}
+
+// DeviceControl posts the charging status notifications (POST_NOTIFICATIONS is a runtime permission)
+prebuilt_etc {
+    name: "default-permissions-devicecontrol.xml",
+    src: "default-permissions-devicecontrol.xml",
+    sub_dir: "default-permissions",
+    system_ext_specific: true,
+}

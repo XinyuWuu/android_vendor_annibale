@@ -1,0 +1,17 @@
+# devicecontrol_status: oneshot init service (vendor/annibale/status) that sends an explicit broadcast to
+# DeviceControl when the power HAL changes a charging status. Runs /system/bin/sh + /system/bin/cmd as user system.
+type devicecontrol_status, domain, coredomain;
+type devicecontrol_status_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(devicecontrol_status)
+
+allow devicecontrol_status shell_exec:file rx_file_perms;
+allow devicecontrol_status system_file:file { rx_file_perms execute_no_trans };
+allow devicecontrol_status toolbox_exec:file rx_file_perms;
+
+# cmd activity broadcast -> ActivityManagerService
+binder_use(devicecontrol_status)
+binder_call(devicecontrol_status, system_server)
+allow devicecontrol_status activity_service:service_manager find;
+# cmd hands its stdio (/dev/null) and a result receiver to system_server
+allow system_server devicecontrol_status:fd use;
+binder_call(system_server, devicecontrol_status)

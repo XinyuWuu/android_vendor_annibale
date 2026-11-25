@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Device control</string>
+    <string name="t_perf">Performance</string>
+    <string name="perf_summary">Uncapped CPU (stock Performance thermal profile). Off = stock Balanced.</string>
+    <!-- charging entries: description line + live status line (keep each line short: no wrapping) -->
+    <string name="t_game_bypass">Bypass in games</string>
+    <string name="game_bypass_summary">Battery idles while a game runs</string>
+    <string name="t_bypass_now">Bypass now</string>
+    <string name="bypass_now_summary">Battery idles, charger powers the phone</string>
+    <string name="t_cool">Cool charging</string>
+    <string name="t_cool_now">Cool charging now</string>
+    <string name="cool_summary">Charges slower, less heat</string>
+    <!-- Cool charging page -->
+    <string name="cool_use">Use cool charging schedule</string>
+    <string name="cool_status">Status</string>
+    <string name="cool_mode">Schedule</string>
+    <string-array name="cool_modes">
+        <item>Automatic</item>
+        <item>Custom schedule</item>
+        <item>Above a percentage</item>
+    </string-array>
+    <string name="cool_target">Full by</string>
+    <string name="cool_target_alarm">Next alarm %1$s (without an alarm: %2$s)</string>
+    <string name="cool_target_none">%1$s (no alarm set)</string>
+    <string name="cool_start">Start time</string>
+    <string name="cool_end">End time</string>
+    <string name="cool_above">Above (%)</string>
+    <string name="cool_also">Also</string>
+    <string name="cool_game">In games</string>
+    <string name="cool_game_summary">Charge gently while a game runs</string>
+    <string name="cool_now">Now</string>
+    <string name="cool_now_summary">Charge gently until turned off (resets on reboot)</string>
+    <string name="cool_footer">Cool charging lowers the charge current (Xiaomi\'s game charging profile): less heat, slower. Automatic charges gently overnight and switches to normal charging in time to be full at your next alarm. Bypass (Settings > Battery) wins when both are on.</string>
+    <!-- notifications -->
+    <string name="ch_charging">Charging features</string>
+    <string name="n_bypass">Bypass charging</string>
+    <string name="n_bypass_text">The charger powers the phone, the battery idles</string>
+    <string name="n_released">Bypass released</string>
+    <string name="n_released_weak">Charger too weak: the battery charges normally</string>
+    <string name="n_released_low">Battery below 20 %: charging normally</string>
+    <string name="n_cool">Cool charging</string>
+    <string name="n_cool_text">Charging gently, less heat</string>
+</resources>

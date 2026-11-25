@@ -1,0 +1,26 @@
+// DeviceControl: host of our ROM-feature controls: Quick Settings tiles, entries injected into
+// Settings > Battery (SettingsLib EntriesProvider), the Cool charging page (SettingsLib collapsing toolbar + androidx
+// preference, like Lineage's Charging control page) and status notifications. Platform-signed privileged system_ext
+// app with its own SELinux domain (devicecontrol_app); not persistent, no shared UID, so it is updatable with
+// `adb install -r`.
+// versionCode lives in AndroidManifest.xml and only grows; ROM builds always carry the highest code.
+android_app {
+    name: "DeviceControl",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    static_libs: [
+        "SettingsLibTile",
+        "SettingsLibCollapsingToolbarBaseActivity",
+        "SettingsLibSettingsTheme",
+        "SettingsLibMainSwitchPreference",
+        "SettingsLibFooterPreference",
+        "androidx.preference_preference",
+    ],
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+}

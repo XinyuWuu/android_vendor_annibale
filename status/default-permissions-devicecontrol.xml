@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DeviceControl posts the charging status notifications (bypass / cool charging) -->
+<exceptions>
+    <exception package="io.github.xinyuwuu.annibale.control">
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="false" />
+    </exception>
+</exceptions>

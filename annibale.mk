@@ -5,6 +5,14 @@
 ANNIBALE_ROM ?= pixelos
 include vendor/annibale/rom/$(ANNIBALE_ROM).mk
 
+# DeviceControl: Quick Settings tiles (performance, bypass now) and entries in Settings > Battery (performance,
+# bypass in games / now, charge limit); no UI of its own.
+# Privileged system_ext app with its own SELinux domain devicecontrol_app; updatable with adb install -r.
+PRODUCT_PACKAGES += DeviceControl devicecontrol_status default-permissions-devicecontrol.xml
+# system_ext policy: DeviceControl lives in system_ext; devicecontrol_app is a coredomain like the device tree's
+# parts_app
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += vendor/annibale/sepolicy/private
+
 # First-boot diagnostic builds (ANNIBALE_DIAG=true in the environment): debuggable userdebug so adbd starts at
 # boot and adb root works, with the builder's adb public key preinstalled (ANNIBALE_DIAG_ADB_KEYS, kept outside
 # the tree) so only that machine is authorized after a wipe.

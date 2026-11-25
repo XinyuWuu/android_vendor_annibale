@@ -1,0 +1,13 @@
+# Charging status changes (power HAL) -> explicit broadcast to DeviceControl
+service devicecontrol_status /system_ext/bin/devicecontrol_status
+    class main
+    user system
+    group system
+    oneshot
+    disabled
+
+on property:sys.parts.bypass_state=*
+    start devicecontrol_status
+
+on property:sys.parts.cool_state=*
+    start devicecontrol_status
