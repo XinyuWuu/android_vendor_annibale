@@ -4,7 +4,7 @@
      stable: SystemUI keeps placed tiles by component name. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.xinyuwuu.annibale.control"
-    android:versionCode="10"
+    android:versionCode="11"
     android:versionName="3.0">
 
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
@@ -16,8 +16,11 @@
 
         <!-- Cool charging page: injected into Settings > Battery as an activity entry, so Settings starts it itself
              while in the foreground (a provider PendingIntent was blocked as a background start, BAL_BLOCK).
-             Also opened by the tile long press and the notification. -->
+             Also opened by the tile long press and the notification.
+             Disabled (hidden from Settings): the K90 charger does not support the game slow charge function
+             (persist.vendor.smartchg lacks 0x400), so smart_chg cannot lower the charge current. -->
         <activity android:name=".CoolActivity" android:exported="true" android:label="@string/t_cool"
+            android:enabled="false"
             android:theme="@style/Theme.SubSettingsBase">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
@@ -71,7 +74,9 @@
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
         </service>
+        <!-- Disabled with the Cool charging page (see CoolActivity). -->
         <service android:name=".CoolNowTile" android:exported="true" android:label="@string/t_cool_now"
+            android:enabled="false"
             android:icon="@drawable/ic_cool" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
